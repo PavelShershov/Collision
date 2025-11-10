@@ -1,0 +1,558 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene cursor="rayOrigin: mouse">
+      <a-assets>
+        <a-asset-item id="model" src="UFO.gltf"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="dog" src="UFO-dog.gltf"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="table" src="table.gltf"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="tree" src="tree.gltf"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="pc" src="pc.gltf"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="chair" src="chair.glb"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="keyboard" src="keyboard.gltf"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="gun" src="UFO-gun.gltf"></a-asset-item>
+      </a-assets>
+      <a-assets>
+        <a-asset-item id="ball" src="scene.gltf"></a-asset-item>
+      </a-assets>
+      <a-entity gltf-model="#ball" position="0 1.4 0" scale="8 8 8" rotation="0 -90 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 10000"></a-entity> ></a-entity>
+      <a-entity gltf-model="#model" position="0 1.9 0" scale="1 1 1" rotation="0 -90 0" ></a-entity>
+      <a-entity gltf-model="#dog" position="0 1.9 0" scale="1 1 1" rotation="0 -90 0"  ></a-entity>
+      <a-entity gltf-model="#table" position="0 1.9 0" scale="1 1 1" rotation="0 -90 0" ></a-entity>
+      <a-entity gltf-model="#tree" position="0 1.9 0" scale="1 1 1" rotation="0 -90 0" ></a-entity>
+      <a-entity class="obstacle" gltf-model="#gun" position="0 1.9 0" scale="1 1 1" rotation="0 -90 0" collision-sphere="radius: 0.25; debug: true" ></a-entity>
+      <a-entity gltf-model="#pc" position="0 1.9 0" scale="1 1 1" rotation="0 -90 0" ></a-entity>
+      <a-entity class="obstacle" gltf-model="#chair" position="0 1.3 -1" scale="1 1 1" rotation="0 -90 0" collision-box="width: 0.25; height: 2; depth: 0.25; debug: true" event-set__mousedown="color: blue"></a-entity>
+      <a-entity gltf-model="#keyboard" position="0 1.9 0" scale="1 1 1" rotation="0 -90 0"  ></a-entity>
+
+      <a-light type="point" position="0 2.75 0" intensity="20" color="blue"></a-light>
+      <a-box position="0 2.75 0" rotation="45 45 45" scale="0.25 0.25 0.25" color="blue"></a-box>
+      <a-light type="ambient" color="white" intensity="2"></a-light>
+      
+      <a-box
+      position="-1 1.3 0"
+      width="0.2" height="0.2" depth="0.2"
+      color="red"
+      event-set__mouseenter="color: blue"
+      event-set__mouseleave="color: red"
+      cursor >
+      </a-box>
+
+      <a-entity camera
+      rayOrigin="mouse"
+      id="player"
+      position="1 1.5 0"
+      wasd-controls="acceleration:10"
+      look-controls
+      player-collision="targets: .obstacle; radius: 0.2; showCollider: true"
+      movement="speed: 0.1"
+      ><a-cursor></a-cursor></a-entity>
+      
+      <a-box 
+      class="obstacle"
+      position="3 1.5 0"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+      <a-box 
+      class="obstacle"
+      position="1.9 1.5 -1.9"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+      <a-box 
+      class="obstacle"
+      position="0 1.5 -2.8"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+      <a-box 
+      class="obstacle"
+      position="-1.9 1.5 -1.9"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+      <a-box 
+      class="obstacle"
+      position="-3 1.5 0"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+      <a-box 
+      class="obstacle"
+      position="-1.8 1.5 2"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+      <a-box 
+      class="obstacle"
+      position="0 1.5 2.8"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+      <a-box 
+      class="obstacle"
+      position="2 1.5 2"
+      color="blue"
+      width="0.2" height="0.2" depth="0.2"
+      visible="false"
+      collision-sphere="radius: 1.5; debug: true"
+      ></a-box>
+
+      <a-sky src="shit.png"></a-sky>  
+      
+    </a-scene>
+    
+    <script>
+// Компонент для определения bounding box для GLTF моделей
+AFRAME.registerComponent('collision-box', {
+  schema: {
+    width: {type: 'number', default: 1},
+    height: {type: 'number', default: 1},
+    depth: {type: 'number', default: 1},
+    debug: {type: 'boolean', default: false}
+  },
+
+  init: function() {
+    if (this.data.debug) {
+      this.debugBox = document.createElement('a-box');
+      this.debugBox.setAttribute('width', this.data.width);
+      this.debugBox.setAttribute('height', this.data.height);
+      this.debugBox.setAttribute('depth', this.data.depth);
+      this.debugBox.setAttribute('color', 'rgba(255, 0, 0, 0.3)');
+      this.debugBox.setAttribute('wireframe', 'true');
+      this.el.appendChild(this.debugBox);
+    }
+  },
+
+  getBoundingBox: function() {
+    return {
+      type: 'box',
+      width: this.data.width,
+      height: this.data.height,
+      depth: this.data.depth
+    };
+  }
+});
+
+// Компонент для сферических коллизий
+AFRAME.registerComponent('collision-sphere', {
+  schema: {
+    radius: {type: 'number', default: 1},
+    debug: {type: 'boolean', default: false}
+  },
+
+  init: function() {
+    if (this.data.debug) {
+      this.debugSphere = document.createElement('a-sphere');
+      this.debugSphere.setAttribute('radius', this.data.radius);
+      this.debugSphere.setAttribute('color', 'rgba(0, 255, 0, 0.3)');
+      this.debugSphere.setAttribute('wireframe', 'true');
+      this.el.appendChild(this.debugSphere);
+    }
+  },
+
+  getBoundingSphere: function() {
+    return {
+      type: 'sphere',
+      radius: this.data.radius
+    };
+  }
+});
+
+// Компонент для визуализации коллайдера игрока
+AFRAME.registerComponent('player-collider-visualizer', {
+  schema: {
+    radius: {type: 'number', default: 0.5},
+    color: {type: 'string', default: 'rgba(0, 0, 255, 0.3)'},
+    visible: {type: 'boolean', default: false}
+  },
+
+  init: function() {
+    this.visualizer = null;
+    this.updateVisualizer();
+  },
+
+  update: function() {
+    this.updateVisualizer();
+  },
+
+  updateVisualizer: function() {
+    // Удаляем старый визуализатор
+    if (this.visualizer) {
+      this.el.removeChild(this.visualizer);
+    }
+
+    // Создаем новый если нужно
+    if (this.data.visible) {
+      this.visualizer = document.createElement('a-cylinder');
+      this.visualizer.setAttribute('radius', this.data.radius);
+      this.visualizer.setAttribute('height', 0.1);
+      this.visualizer.setAttribute('color', this.data.color);
+      this.visualizer.setAttribute('opacity', 0.5);
+      this.visualizer.setAttribute('position', '0 0.05 0');
+      this.el.appendChild(this.visualizer);
+    }
+  }
+});
+
+// Улучшенный компонент движения с фиксацией высоты
+AFRAME.registerComponent('movement', {
+  schema: {
+    speed: {type: 'number', default: 0.1},
+    fixedHeight: {type: 'number', default: 1.6} // Фиксированная высота игрока
+  },
+
+  init: function() {
+    this.direction = new THREE.Vector3();
+    this.move = {
+      forward: false,
+      backward: false,
+      left: false,
+      right: false
+    };
+
+    // Устанавливаем начальную высоту
+    this.el.object3D.position.y = this.data.fixedHeight;
+
+    this.onKeyDown = this.onKeyDown.bind(this);
+    this.onKeyUp = this.onKeyUp.bind(this);
+    window.addEventListener('keydown', this.onKeyDown);
+    window.addEventListener('keyup', this.onKeyUp);
+  },
+
+  onKeyDown: function(event) {
+    switch(event.keyCode) {
+      case 87: this.move.forward = true; break;
+      case 83: this.move.backward = true; break;
+      case 65: this.move.left = true; break;
+      case 68: this.move.right = true; break;
+    }
+  },
+
+  onKeyUp: function(event) {
+    switch(event.keyCode) {
+      case 87: this.move.forward = false; break;
+      case 83: this.move.backward = false; break;
+      case 65: this.move.left = false; break;
+      case 68: this.move.right = false; break;
+    }
+  },
+
+  tick: function() {
+    const el = this.el;
+    const currentPosition = el.object3D.position.clone();
+    
+    const camera = el.querySelector('[camera]');
+    const cameraDirection = new THREE.Vector3();
+    if (camera) {
+      camera.object3D.getWorldDirection(cameraDirection);
+      cameraDirection.y = 0; // Игнорируем вертикальную составляющую
+      cameraDirection.normalize();
+    }
+
+    const moveVector = new THREE.Vector3();
+    const rightVector = new THREE.Vector3();
+    
+    if (camera) {
+      rightVector.crossVectors(cameraDirection, new THREE.Vector3(0, 1, 0));
+    }
+
+    if (this.move.forward) moveVector.add(cameraDirection);
+    if (this.move.backward) moveVector.sub(cameraDirection);
+    if (this.move.left) moveVector.sub(rightVector);
+    if (this.move.right) moveVector.add(rightVector);
+
+    if (moveVector.length() > 0) {
+      moveVector.normalize().multiplyScalar(this.data.speed);
+      
+      // Применяем движение только по горизонтали
+      el.object3D.position.x += moveVector.x;
+      el.object3D.position.z += moveVector.z;
+      
+      // Фиксируем высоту
+      el.object3D.position.y = this.data.fixedHeight;
+    }
+
+    this.lastPosition = currentPosition;
+  },
+
+  remove: function() {
+    window.removeEventListener('keydown', this.onKeyDown);
+    window.removeEventListener('keyup', this.onKeyUp);
+  }
+});
+
+// Улучшенный компонент коллизий с настраиваемым радиусом игрока
+AFRAME.registerComponent('player-collision', {
+  schema: {
+    targets: {type: 'selectorAll'},
+    radius: {type: 'number', default: 0.5}, // Настраиваемый радиус коллайдера игрока
+    force: {type: 'number', default: 0.5},
+    fixedHeight: {type: 'number', default: 1.6}, // Такая же высота как в movement
+    showCollider: {type: 'boolean', default: false} // Визуализация коллайдера игрока
+  },
+
+  init: function() {
+    this.collisions = new Map();
+    this.velocity = new THREE.Vector3();
+    this.isColliding = false;
+    
+    // Создаем визуализатор коллайдера если нужно
+    if (this.data.showCollider) {
+      this.createColliderVisualizer();
+    }
+  },
+
+  update: function() {
+    // Обновляем визуализатор при изменении радиуса
+    if (this.visualizer) {
+      this.el.removeChild(this.visualizer);
+      this.visualizer = null;
+    }
+    
+    if (this.data.showCollider) {
+      this.createColliderVisualizer();
+    }
+  },
+
+  createColliderVisualizer: function() {
+    this.visualizer = document.createElement('a-cylinder');
+    this.visualizer.setAttribute('radius', this.data.radius);
+    this.visualizer.setAttribute('height', 0.1);
+    this.visualizer.setAttribute('color', 'rgba(0, 0, 255, 0.3)');
+    this.visualizer.setAttribute('opacity', 0.5);
+    this.visualizer.setAttribute('position', '0 0.05 0');
+    this.el.appendChild(this.visualizer);
+  },
+
+  tick: function() {
+    const playerPos = this.el.object3D.position;
+    const targets = this.data.targets;
+    let collisionOccurred = false;
+
+    this.velocity.set(0, 0, 0);
+
+    targets.forEach(target => {
+      const targetPos = target.object3D.position;
+      
+      if (this.checkCollision(playerPos, target)) {
+        collisionOccurred = true;
+        
+        // Вычисляем направление отталкивания (только по горизонтали)
+        const pushDirection = new THREE.Vector3()
+          .subVectors(playerPos, targetPos)
+          .normalize();
+        
+        // Обнуляем вертикальную составляющую
+        pushDirection.y = 0;
+        
+        // Нормализуем заново после обнуления Y
+        if (pushDirection.length() > 0) {
+          pushDirection.normalize();
+        }
+
+        const pushForce = this.data.force;
+        this.velocity.add(pushDirection.multiplyScalar(pushForce));
+
+        if (!this.collisions.has(target)) {
+          this.collisions.set(target, true);
+          this.onCollisionStart(target);
+        }
+      } else {
+        if (this.collisions.has(target)) {
+          this.collisions.delete(target);
+          this.onCollisionEnd(target);
+        }
+      }
+    });
+
+    if (collisionOccurred) {
+      this.applyCollisionForce();
+    }
+
+    // Всегда фиксируем высоту игрока
+    this.el.object3D.position.y = this.data.fixedHeight;
+
+    this.isColliding = collisionOccurred;
+  },
+
+  checkCollision: function(playerPos, target) {
+    const targetPos = target.object3D.position;
+    
+    // Игнорируем вертикальную составляющую при расчете расстояния
+    const horizontalDistance = Math.sqrt(
+      Math.pow(playerPos.x - targetPos.x, 2) + 
+      Math.pow(playerPos.z - targetPos.z, 2)
+    );
+
+    // Проверяем различные типы коллайдеров
+    if (target.hasAttribute('collision-box')) {
+      const collisionComp = target.components['collision-box'];
+      const bbox = collisionComp.getBoundingBox();
+      return this.checkBoxCollision(playerPos, targetPos, bbox);
+    }
+    else if (target.hasAttribute('collision-sphere')) {
+      const collisionComp = target.components['collision-sphere'];
+      const sphere = collisionComp.getBoundingSphere();
+      return horizontalDistance < (sphere.radius + this.data.radius);
+    }
+    else {
+      return this.checkStandardCollision(playerPos, target, horizontalDistance);
+    }
+  },
+
+  checkBoxCollision: function(playerPos, boxPos, bbox) {
+    // AABB коллизия только по горизонтали
+    const halfWidth = bbox.width / 2;
+    const halfDepth = bbox.depth / 2;
+
+    return (
+      Math.abs(playerPos.x - boxPos.x) < (halfWidth + this.data.radius) &&
+      Math.abs(playerPos.z - boxPos.z) < (halfDepth + this.data.radius)
+    );
+  },
+
+  checkStandardCollision: function(playerPos, target, horizontalDistance) {
+    const geometry = target.getAttribute('geometry');
+    if (!geometry) return horizontalDistance < (this.data.radius + 0.5);
+
+    let targetRadius = 0.5;
+    
+    switch(geometry.primitive) {
+      case 'box':
+        targetRadius = Math.max(geometry.width, geometry.depth) / 2;
+        break;
+      case 'cylinder':
+        targetRadius = geometry.radius;
+        break;
+      case 'sphere':
+        targetRadius = geometry.radius;
+        break;
+    }
+
+    return horizontalDistance < (targetRadius + this.data.radius);
+  },
+
+  applyCollisionForce: function() {
+    if (this.velocity.length() > 0) {
+      // Обнуляем вертикальную составляющую силы отталкивания
+      this.velocity.y = 0;
+      
+      // Применяем отталкивание с плавностью
+      this.velocity.multiplyScalar(0.1);
+      
+      // Применяем силу только по горизонтали
+      this.el.object3D.position.x += this.velocity.x;
+      this.el.object3D.position.z += this.velocity.z;
+      
+      // Фиксируем высоту
+      this.el.object3D.position.y = this.data.fixedHeight;
+    }
+  },
+
+  onCollisionStart: function(target) {
+    target.emit('collision-start');
+    
+    if (navigator.vibrate) {
+      navigator.vibrate(50);
+    }
+
+    console.log('Столкновение с:', target, 'Радиус игрока:', this.data.radius);
+    this.el.emit('player-collision-start', {target: target});
+  },
+
+  onCollisionEnd: function(target) {
+    target.emit('collision-end');
+    this.el.emit('player-collision-end', {target: target});
+  }
+});
+
+// Автоматический компонент для упрощения работы с GLTF
+AFRAME.registerComponent('auto-collider', {
+  schema: {
+    type: {type: 'string', default: 'box'},
+    scale: {type: 'number', default: 1.0}
+  },
+
+  init: function() {
+    this.el.classList.add('collidable');
+    
+    this.el.addEventListener('model-loaded', () => {
+      this.setupCollider();
+    });
+  },
+
+  setupCollider: function() {
+    const mesh = this.el.getObject3D('mesh');
+    if (!mesh) return;
+
+    const bbox = new THREE.Box3().setFromObject(mesh);
+    const size = new THREE.Vector3();
+    bbox.getSize(size);
+
+    switch(this.data.type) {
+      case 'box':
+        this.el.setAttribute('collision-box', {
+          width: size.x * this.data.scale,
+          height: size.y * this.data.scale,
+          depth: size.z * this.data.scale,
+          debug: true
+        });
+        break;
+      case 'sphere':
+        const radius = Math.max(size.x, size.y, size.z) / 2 * this.data.scale;
+        this.el.setAttribute('collision-sphere', {
+          radius: radius,
+          debug: true
+        });
+        break;
+    }
+  }
+});
+
+// Дополнительный компонент для привязки к земле (страховка)
+AFRAME.registerComponent('ground-lock', {
+  schema: {
+    height: {type: 'number', default: 1.6}
+  },
+
+  tick: function() {
+    // Постоянно фиксируем высоту
+    this.el.object3D.position.y = this.data.height;
+  }
+});
+</script>
+
+  </body>
+</html>
